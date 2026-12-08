@@ -13,7 +13,6 @@ export function registerServiceWorker(options: SWRegistrationOptions = {}): () =
     return () => {};
   }
 
-  // Handle offline / online connectivity events
   window.addEventListener('online', () => {
     console.log('[Synapse PWA] Device is back online. Syncing CRDT data...');
   });
@@ -30,7 +29,7 @@ export function registerServiceWorker(options: SWRegistrationOptions = {}): () =
     }
   });
 
-  const swUrl = '/sw.js';
+  const swUrl = './sw.js';
 
   window.addEventListener('load', () => {
     navigator.serviceWorker
@@ -50,11 +49,9 @@ export function registerServiceWorker(options: SWRegistrationOptions = {}): () =
           installingWorker.addEventListener('statechange', () => {
             if (installingWorker.state === 'installed') {
               if (navigator.serviceWorker.controller) {
-                // New content is available
                 console.log('[Synapse PWA] New version ready to update.');
                 options.onNeedRefresh?.();
               } else {
-                // Content is cached for offline use
                 console.log('[Synapse PWA] Content cached offline.');
                 options.onOfflineReady?.();
               }
@@ -63,12 +60,9 @@ export function registerServiceWorker(options: SWRegistrationOptions = {}): () =
         });
       })
       .catch((error) => {
-        // In local Vite dev mode without sw.js build, this is expected
         console.debug('[Synapse PWA] Service Worker registration status:', error?.message || error);
       });
   });
 
-  return () => {
-    // Cleanup if needed
-  };
+  return () => {};
 }
