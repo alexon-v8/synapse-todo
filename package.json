@@ -1,0 +1,82 @@
+{
+  "name": "synapse-syncflow",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Synapse: The Reactive Local-First Task & Workflow OS",
+  "author": "Synapse",
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "electron:dev": "vite",
+    "electron:build": "tsc -p tsconfig.electron.json",
+    "build:electron": "npm run build && npm run electron:build",
+    "dist:win": "npm run build:electron && node scripts/prepare-electron.mjs && electron-builder --win nsis",
+    "build:apk": "powershell -ExecutionPolicy Bypass -File scripts/build-apk.ps1",
+    "generate:keystore": "powershell -ExecutionPolicy Bypass -File scripts/generate-keystore.ps1"
+  },
+  "build": {
+    "appId": "com.synapse.todo",
+    "productName": "Synapse",
+    "directories": {
+      "output": "release-win",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "public/icon-192.svg",
+      "public/icon-512.svg"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build-resources/icon.png",
+      "artifactName": "Synapse-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Synapse",
+      "runAfterFinish": true
+    }
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.4",
+    "clsx": "^2.1.1",
+    "html5-qrcode": "^2.3.8",
+    "lucide-react": "^0.475.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.0.1",
+    "y-indexeddb": "^9.0.12",
+    "y-webrtc": "^10.3.0",
+    "yjs": "^13.6.23"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/cli": "^8.6.2",
+    "@capacitor/core": "^8.6.2",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0",
+    "postcss": "^8.5.2",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}
