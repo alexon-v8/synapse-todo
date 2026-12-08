@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <radialGradient id="bgGlowSm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </radialGradient>
+    <linearGradient id="cyberCyanSm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="42" fill="url(#bgGlowSm)" />
+  <rect width="186" height="186" x="3" y="3" rx="39" fill="none" stroke="rgba(56, 189, 248, 0.3)" stroke-width="2" />
+  <path d="M 56 96 Q 96 60 136 96" fill="none" stroke="url(#cyberCyanSm)" stroke-width="3" stroke-dasharray="4 3" />
+  <path d="M 56 96 Q 96 132 136 96" fill="none" stroke="url(#cyberCyanSm)" stroke-width="3" stroke-dasharray="4 3" />
+  <line x1="56" y1="96" x2="136" y2="96" stroke="#38bdf8" stroke-width="3" />
+  <circle cx="96" cy="96" r="30" fill="#090d16" stroke="url(#cyberCyanSm)" stroke-width="3" />
+  <path d="M 85 96 L 93 104 L 110 87" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="56" cy="96" r="10" fill="#090d16" stroke="#38bdf8" stroke-width="2.5" />
+  <circle cx="56" cy="96" r="4" fill="#38bdf8" />
+  <circle cx="136" cy="96" r="10" fill="#090d16" stroke="#a855f7" stroke-width="2.5" />
+  <circle cx="136" cy="96" r="4" fill="#a855f7" />
+</svg>
