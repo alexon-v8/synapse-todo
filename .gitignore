@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+dist-electron/
+release-win/
+build/
+temp_apk_pack/
+
+# Android generated & secrets
+android/app/build/
+android/.gradle/
+android/local.properties
+*.keystore
+*.jks
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.env
+.env.local
